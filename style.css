@@ -1,0 +1,271 @@
+/* Dust Survival — store site. Colours and type follow src/ui/styles/tokens.css. */
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fonts/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --core: #49d7e8;
+  --dune: #e1b66d;
+  --ink: #100d0a;
+  --panel: #1b1713;
+  --panel-raised: #241e19;
+  --hairline: rgb(233 214 180 / 14%);
+  --text: #f4e9d7;
+  --text-dim: #b9a78c;
+  --text-mute: #8a7a66;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 400 16px/1.6 var(--body);
+}
+
+a {
+  color: var(--core);
+}
+
+a:hover {
+  color: #8be8f3;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- Home ------------------------------------------------------------------------------- */
+
+.hero {
+  background: linear-gradient(180deg, #2a1d14 0%, #4a2f1d 45%, #714223 75%, var(--ink) 100%);
+  padding: 72px 0 56px;
+  text-align: center;
+}
+
+.hero img {
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 8vw, 56px);
+  margin: 24px 0 8px;
+  text-transform: uppercase;
+}
+
+.hero .tagline {
+  color: var(--dune);
+  font-size: 18px;
+  margin: 0;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--panel-raised);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.store.soon {
+  color: var(--text-mute);
+}
+
+section {
+  padding: 40px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+section h2 {
+  font-size: 28px;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+}
+
+.pillars {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.pillars li {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.pillars strong {
+  display: block;
+  color: var(--dune);
+}
+
+/* --- Policy pages ----------------------------------------------------------------------- */
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.top img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.top a {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 22px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.top .lang {
+  margin-left: auto;
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--core);
+  text-transform: none;
+}
+
+.policy h1 {
+  font-size: 40px;
+  margin: 32px 0 4px;
+  text-transform: uppercase;
+}
+
+.policy h2 {
+  font-size: 24px;
+  margin: 36px 0 8px;
+}
+
+.policy .date {
+  color: var(--text-mute);
+  margin: 0 0 24px;
+}
+
+.summary {
+  padding: 16px 20px;
+  border-left: 3px solid var(--core);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+/* On a phone the three-column table becomes one card per service. */
+@media (max-width: 560px) {
+  .policy table,
+  .policy tr,
+  .policy td {
+    display: block;
+  }
+
+  .policy tr:first-child {
+    display: none;
+  }
+
+  .policy tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .policy td {
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .policy td:first-child {
+    color: var(--dune);
+    font-weight: 600;
+  }
+}
+
+footer {
+  padding: 32px 0 48px;
+  border-top: 1px solid var(--hairline);
+  color: var(--text-mute);
+  font-size: 14px;
+}
+
+footer a {
+  margin-right: 16px;
+}
